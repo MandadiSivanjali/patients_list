@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jarurat Care - Add Patient</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      width: 420px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    form input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    form input:focus {
+      border-color: #2193b0;
+      outline: none;
+      box-shadow: 0 0 8px rgba(33, 147, 176, 0.3);
+    }
+
+    form button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      background: linear-gradient(135deg, #2193b0, #6dd5ed);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease-in-out;
+    }
+
+    form button:hover {
+      background: linear-gradient(135deg, #2a178c, #4c9daf);
+      transform: scale(1.02);
+    }
+
+    .error {
+      color: #e74c3c;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>➕ Add New Patient</h2>
+    <p class="error" id="errorMsg"></p>
+    <form id="patientForm">
+      <input type="text" id="name" placeholder="Enter Full Name" required>
+      <input type="number" id="age" placeholder="Enter Age" required>
+      <input type="text" id="contact" placeholder="Enter Contact (10 digits)" required>
+      <input type="email" id="email" placeholder="Enter Email Address" required>
+      <input type="text" id="address" placeholder="Enter Address" required>
+      <button type="submit">💾 Save Patient</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("patientForm");
+    const errorMsg = document.getElementById("errorMsg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errorMsg.textContent = "";
+
+      const name = document.getElementById("name").value.trim();
+      const age = parseInt(document.getElementById("age").value);
+      const contact = document.getElementById("contact").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const address = document.getElementById("address").value.trim();
+
+      if (!name || !age || !contact || !email || !address) {
+        errorMsg.textContent = "⚠ All fields are required!";
+        return;
+      }
+      if (age < 1) {
+        errorMsg.textContent = "⚠ Age must be valid.";
+        return;
+      }
+      if (!/^\d{10}$/.test(contact)) {
+        errorMsg.textContent = "⚠ Contact must be 10 digits.";
+        return;
+      }
+      if (!email.includes("@")) {
+        errorMsg.textContent = "⚠ Invalid email address.";
+        return;
+      }
+
+      const newPatient = { name, age, contact, email, address };
+
+      let patients = JSON.parse(localStorage.getItem("patients")) || [];
+      patients.push(newPatient);
+      localStorage.setItem("patients", JSON.stringify(patients));
+
+      window.location.href = "patients.html"; // go to patients list
+    });
+  </script>
+</body>
+</html>
